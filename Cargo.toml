@@ -1,0 +1,19 @@
+[package]
+name = "object_detector_viewer"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = "0.28"
+image = "0.24"
+tract-onnx = "0.21"
+rfd = "0.14"
+nokhwa = { version = "0.10", default-features = false, features = ["input-native"] }
+
+# Зависимости собираются с оптимизацией даже в обычном `cargo run`
+# (иначе нейросеть в debug-режиме работает в десятки раз медленнее).
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
